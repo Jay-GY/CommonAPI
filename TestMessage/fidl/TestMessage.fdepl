@@ -1,0 +1,16 @@
+import "platform:/plugin/org.genivi.commonapi.someip/deployment/CommonAPI-SOMEIP_deployment_spec.fdepl"
+import "TestMessage.fidl"
+
+define org.genivi.commonapi.someip.deployment for interface commonapi.TestMessage {
+	SomeIpServiceID = 100
+    method sendMessage {
+    	SomeIpMethodID = 10000
+    }
+}
+
+define org.genivi.commonapi.someip.deployment for provider as Service {
+	instance commonapi.TestMessage {
+    	InstanceId = "commonapi.TestMessage"
+        SomeIpInstanceID = 100
+    }
+}

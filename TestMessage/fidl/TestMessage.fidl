@@ -1,0 +1,22 @@
+package commonapi
+
+interface TestMessage {
+
+version {major 1 minor 0}
+    
+    struct Message {
+    	UInt16 shortMsg
+        UInt32 intMsg
+        UInt64 longMsg
+        String strMsg
+    }
+    
+    method sendMessage {
+    	in {
+        	Message msg
+        }
+        out {
+        	Boolean success
+        }
+   }
+}
